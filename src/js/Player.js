@@ -1,5 +1,6 @@
 export class Player {
-    constructor() {
+    constructor(name) {
         this.score = 0;
+        this.name = name;
     }
 }

@@ -3,33 +3,33 @@ import {settings} from "./settings";
 
 const app = {
     init() {
-        this.players = [new Player(), new Player()];
+        this.players = [new Player(settings.jsName), new Player(settings.loveName)];
         this.resultItems = document.querySelectorAll(settings.resultItemSelector);
         this.currentPlayer = 0;
         this.timerElement = document.querySelector(settings.timerSelector);
         this.remainingTotalSeconds = settings.maxTime;
         this.appContainer = document.getElementById(settings.listContainerId);
         document.documentElement.classList.add(settings.jsClass);
+        this.gridItemElements = [];
 
-        this.generateItems();
+
         this.displayTime();
 
         this.intervalID = setInterval(() => {
             this.updateTime();
-        }, 1000)
+        }, 1000);
 
-
-        document.getElementsByClassName(settings.listItemClass).forEach((item) => {
-            item.addEventListener('click', (evt) => {
-                console.log(evt.currentTarget);
-            });
-        })
-
+        this.generateItems();
+        this.addEventListeners()
 
     },
     generateItems() {
         for (let i = 0; i < settings.maxItemElements; i++) {
-            this.appContainer.insertAdjacentHTML('afterbegin', '<li class="grid__item"></li>');
+            const currentItem = document.createElement('li');
+            currentItem.className = settings.listItemClass;
+            this.appContainer.insertAdjacentElement('beforeend', currentItem);
+            this.gridItemElements[i] = currentItem;
+
         }
     },
     displayTime() {
@@ -46,6 +46,67 @@ const app = {
             clearInterval(this.intervalID);
         }
     },
+    addEventListeners() {
+        for (const item of this.gridItemElements) {
+            item.addEventListener('click', (evt) => {
+                this.play(evt.currentTarget)
+            });
+        }
+    },
+    play(clickedItem) {
+        clickedItem.classList.add(settings.listItemPrefix + this.players[this.currentPlayer].name);
+        if (this.checkWin()) {
+            console.log("Yes" + this.players[this.currentPlayer].name);
+        }
+        this.currentPlayer = 1 - this.currentPlayer;
+    },
+    checkWin() {
+        return this.checkHorizontal() || this.checkVertical() || this.checkDiagonal();
+    },
+    checkHorizontal() {
+        if (this.gridItemElements[0].className === this.gridItemElements[1].className &&
+            this.gridItemElements[1].className === this.gridItemElements[2].className) {
+            return true;
+        }
+        if (this.gridItemElements[3].className === this.gridItemElements[4].className &&
+            this.gridItemElements[4].className === this.gridItemElements[5].className) {
+            return true;
+        }
+        if (this.gridItemElements[6].className === this.gridItemElements[7].className &&
+            this.gridItemElements[7].className === this.gridItemElements[8].className) {
+            return true;
+        }
+        return false;
+    },
+    checkVertical() {
+        if (this.gridItemElements[0].className === this.gridItemElements[3].className &&
+            this.gridItemElements[3].className === this.gridItemElements[6].className) {
+            return true;
+        }
+
+        if (this.gridItemElements[1].className === this.gridItemElements[4].className &&
+            this.gridItemElements[4].className === this.gridItemElements[7].className) {
+            return true;
+        }
+
+        if (this.gridItemElements[2].className === this.gridItemElements[5].className &&
+            this.gridItemElements[5].className === this.gridItemElements[8].className) {
+            return true;
+        }
+        return  false;
+    },
+    checkDiagonal() {
+        if (this.gridItemElements[0].className === this.gridItemElements[4].className &&
+            this.gridItemElements[4].className === this.gridItemElements[8].className) {
+            return true;
+        }
+
+        if (this.gridItemElements[2].className === this.gridItemElements[4].className &&
+            this.gridItemElements[4].className === this.gridItemElements[6].className) {
+            return true;
+        }
+        return false;
+    }
 }
 
 app.init();
