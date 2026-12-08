@@ -5,23 +5,19 @@ const app = {
     init() {
         this.players = [new Player(settings.jsName), new Player(settings.loveName)];
         this.resultItems = document.querySelectorAll(settings.resultItemSelector);
+        this.lostTemplate = document.querySelector(settings.lostFormTemplateSelector);
+        this.lostForm = this.lostTemplate.content.cloneNode(true);
         this.currentPlayer = 0;
         this.timerElement = document.querySelector(settings.timerSelector);
         this.remainingTotalSeconds = settings.maxTime;
         this.appContainer = document.getElementById(settings.listContainerId);
         document.documentElement.classList.add(settings.jsClass);
         this.gridItemElements = [];
-
+        this.intervalID = null;
 
         this.displayTime();
-
-        this.intervalID = setInterval(() => {
-            this.updateTime();
-        }, 1000);
-
         this.generateItems();
         this.addEventListeners()
-
     },
     generateItems() {
         for (let i = 0; i < settings.maxItemElements; i++) {
@@ -44,6 +40,8 @@ const app = {
         this.displayTime();
         if (this.remainingTotalSeconds === 0) {
             clearInterval(this.intervalID);
+            this.intervalID = null;
+            document.body.appendChild(this.lostForm);
         }
     },
     addEventListeners() {
@@ -54,9 +52,20 @@ const app = {
         }
     },
     play(clickedItem) {
+        if (this.intervalID === null) {
+            this.intervalID = setInterval(() => {
+                this.updateTime();
+            }, 1000);
+        }
+        this.players[this.currentPlayer].score++;
+
+        this.resultItems[this.currentPlayer].textContent =   this.resultItems[this.currentPlayer].dataset.text + this.players[this.currentPlayer].score;
+
         clickedItem.classList.add(settings.listItemPrefix + this.players[this.currentPlayer].name);
         if (this.checkWin()) {
             console.log("Yes" + this.players[this.currentPlayer].name);
+            clearInterval(this.intervalID);
+            this.intervalID = null;
         }
         this.currentPlayer = 1 - this.currentPlayer;
     },
