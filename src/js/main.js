@@ -66,44 +66,46 @@ const app = {
     checkHorizontal() {
         if (this.gridItemElements[0].className === this.gridItemElements[1].className &&
             this.gridItemElements[1].className === this.gridItemElements[2].className) {
-            return true;
+            return this.gridItemElements[0].className !== settings.listItemClass;
         }
+
         if (this.gridItemElements[3].className === this.gridItemElements[4].className &&
             this.gridItemElements[4].className === this.gridItemElements[5].className) {
-            return true;
+            return this.gridItemElements[3].className !== settings.listItemClass;
         }
+
         if (this.gridItemElements[6].className === this.gridItemElements[7].className &&
             this.gridItemElements[7].className === this.gridItemElements[8].className) {
-            return true;
+            return this.gridItemElements[6].className !== settings.listItemClass;
         }
         return false;
     },
     checkVertical() {
         if (this.gridItemElements[0].className === this.gridItemElements[3].className &&
             this.gridItemElements[3].className === this.gridItemElements[6].className) {
-            return true;
+            return this.gridItemElements[0].className !== settings.listItemClass;
         }
 
         if (this.gridItemElements[1].className === this.gridItemElements[4].className &&
             this.gridItemElements[4].className === this.gridItemElements[7].className) {
-            return true;
+            return this.gridItemElements[1].className !== settings.listItemClass;
         }
 
         if (this.gridItemElements[2].className === this.gridItemElements[5].className &&
             this.gridItemElements[5].className === this.gridItemElements[8].className) {
-            return true;
+            return this.gridItemElements[2].className !== settings.listItemClass;
         }
-        return  false;
+        return false;
     },
     checkDiagonal() {
         if (this.gridItemElements[0].className === this.gridItemElements[4].className &&
             this.gridItemElements[4].className === this.gridItemElements[8].className) {
-            return true;
+            return this.gridItemElements[0].className !== settings.listItemClass;
         }
 
         if (this.gridItemElements[2].className === this.gridItemElements[4].className &&
             this.gridItemElements[4].className === this.gridItemElements[6].className) {
-            return true;
+            return this.gridItemElements[2].className !== settings.listItemClass;
         }
         return false;
     }
