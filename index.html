@@ -9,6 +9,7 @@
     <link rel="apple-touch-icon" href="icon.png">
     <link rel="stylesheet" href="dist/css/style.min.css">
     <meta name="theme-color" content="#fafafa">
+    <script defer type="module" src="./src/js/main.js"></script>
 </head>
 
 <body class="container">
@@ -17,7 +18,7 @@
     Voici les <a href="https://www.enable-javascript.com/fr/">
     instructions pour activer JavaScript dans votre navigateur Web</a>.
 </p>
-    
+
 <h1 class="hidden">Tic Tac Toe</h1>
 <p title="Le temps qu'il vous reste" class="timer">00 : 00</p>
 <ul class="grid" id="app">
@@ -36,14 +37,16 @@
 <template class="play-again-template play-again-template--js">
     <form class="play-again-template__form" method="get">
         <p class="play-again-template__form__message"><span
-                class="play-again-template__form__message__winner play-again-template__form__message__winner--js">js</span> a gagné !</p>
+                class="play-again-template__form__message__winner play-again-template__form__message__winner--js">js</span>
+            a gagné !</p>
         <input class="btn play-again-template__form__submit" type="submit" value="Jouer à nouveau !">
     </form>
 </template>
 <template class="play-again-template play-again-template--love">
     <form class="play-again-template__form" method="get">
         <p class="play-again-template__form__message"><span
-                class="play-again-template__form__message__winner play-again-template__form__message__winner--love">love</span> a gagné !
+                class="play-again-template__form__message__winner play-again-template__form__message__winner--love">love</span>
+            a gagné !
         </p>
         <input class="btn play-again-template__form__submit" type="submit" value="Jouer à nouveau !">
     </form>

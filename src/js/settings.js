@@ -1,6 +1,8 @@
 export const settings = {
-    jsClass: 'js-enabled', // in seconds
-    maxTime: 3, jsName: 'js', loveName: 'love',
+    jsClass: 'js-enabled',
+    maxTime: 15,
+    jsName: 'js',
+    loveName: 'love',
     resultItemSelector: '.result_item',
     noJsMessageSelector: '.no-js__message',
     listContainerId: 'app',
